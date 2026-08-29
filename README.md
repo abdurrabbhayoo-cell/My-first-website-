@@ -57,4 +57,50 @@ button {
 
 <body>
 
-<h1>🎮
+<h1>🎮 Tap the Ball</h1>
+<div id="score">Score: 0</div>
+
+<div id="game">
+  <div id="ball"></div>
+</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<script>
+let score = 0;
+let playing = false;
+
+const ball = document.getElementById("ball");
+const game = document.getElementById("game");
+const scoreText = document.getElementById("score");
+
+function moveBall() {
+  let maxX = game.clientWidth - ball.offsetWidth;
+  let maxY = game.clientHeight - ball.offsetHeight;
+
+  let x = Math.random() * maxX;
+  let y = Math.random() * maxY;
+
+  ball.style.left = x + "px";
+  ball.style.top = y + "px";
+  ball.style.transform = "none";
+}
+
+ball.addEventListener("click", function() {
+  if (!playing) return;
+
+  score++;
+  scoreText.innerText = "Score: " + score;
+  moveBall();
+});
+
+function startGame() {
+  score = 0;
+  playing = true;
+  scoreText.innerText = "Score: 0";
+  moveBall();
+}
+</script>
+
+</body>
+</html>
